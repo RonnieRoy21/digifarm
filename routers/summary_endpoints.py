@@ -15,7 +15,8 @@ async def get_daily_summary(v: verified, db: db, flockId: str):
         return await db.fetchDailySummary(flock_id=flockId)
     except Exception as e:
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -25,5 +26,6 @@ async def get_flock_statistics(v: verified, db: db, flockId: str):
         return await db.fetchStatistics(flock_id=flockId)
     except Exception as e:
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )

@@ -18,7 +18,8 @@ async def add_egg_log(
         return await db.recordEggLog(log=log)
     except Exception as e:
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -33,7 +34,8 @@ async def get_egg_log(
         return await db.getAllEggLogs()
     except Exception as e:
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -45,7 +47,8 @@ async def update_egg_log(v: verified, db: db, newLog: EggLogRequestModel, id: st
         return await db.updateEggLog(updatedLog=newLog, eggLogId=id)
     except Exception as e:
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -57,5 +60,6 @@ async def delete_egg_log(v: verified, db: db, id: str):
         return await db.deleteEggLog(logId=id)
     except Exception as e:
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )

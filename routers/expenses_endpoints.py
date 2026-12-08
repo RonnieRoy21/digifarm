@@ -16,8 +16,10 @@ async def insert_new_expense(
     try:
         return await db.recordFlockExpense(user=v.id, expense=expense)
     except Exception as e:
+        print()
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -31,7 +33,8 @@ async def get_all_expense(
         return await db.fetchAllExpenses()
     except Exception as e:
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -44,7 +47,8 @@ async def update_expense(
         return await db.updateExpense(expId=id, updatedExp=new_expense)
     except Exception as e:
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -55,5 +59,6 @@ async def delete_expense(v: verified, db: db, id: str):
         return await db.deleteExpenseById(expId=id)
     except Exception as e:
         return CustomResponse(
-            success=False, message=(e.args[0] if type(e) == "tuple" else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )

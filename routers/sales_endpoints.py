@@ -12,7 +12,10 @@ async def add_new_sale(v: verified, db: db, sale: SaleRequestModel):
     try:
         return await db.recordSale(sale=sale)
     except Exception as e:
-        return CustomResponse(success=False, message=e.args)
+        return CustomResponse(
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
+        )
 
 
 # get sales
@@ -24,7 +27,10 @@ async def get_all_sale(
     try:
         return await db.getAllSales()
     except Exception as e:
-        return CustomResponse(success=False, message=e.args)
+        return CustomResponse(
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
+        )
 
 
 # update sale
@@ -33,7 +39,10 @@ async def update_sale(v: verified, db: db, sale: SaleRequestModel):
     try:
         return await db.updateSale(updatedSale=sale)
     except Exception as e:
-        return CustomResponse(success=False, message=e.args)
+        return CustomResponse(
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
+        )
 
 
 # delete sale
@@ -42,4 +51,7 @@ async def delete_sale(v: verified, db: db, id: str):
     try:
         return await db.deleteSale(saleId=id)
     except Exception as e:
-        return CustomResponse(success=False, message=e.args)
+        return CustomResponse(
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
+        )

@@ -7,6 +7,6 @@ class DailySummaryModel(BaseModel):
     eggs_collected: int
     deaths: int
     eggs_sold: int
-    revenue: int
-    expenses: int
-    net: int
+    revenue: float
+    expenses: float
+    net: float

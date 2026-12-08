@@ -14,7 +14,8 @@ async def get_all_flocks(v: verified, db: db):
         return response
     except Exception as e:
         return CustomResponse(
-            success=False, message=str(e.args[0] if type(e) else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -26,7 +27,8 @@ async def get_one_flock(v: verified, db: db, id: str):
         return response
     except Exception as e:
         return CustomResponse(
-            success=False, message=str(e.args[0] if type(e) else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -42,7 +44,8 @@ async def register_new_flock(v: verified, db: db, new_flock: FlockRequestModel):
         return response
     except Exception as e:
         return CustomResponse(
-            success=False, message=str(e.args[0] if type(e) else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -57,7 +60,8 @@ async def update_flock(v: verified, db: db, updated_flock: FlockRequestModel, id
         return response
     except Exception as e:
         return CustomResponse(
-            success=False, message=str(e.args[0] if type(e) else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
 
 
@@ -70,5 +74,6 @@ async def delete_existing_flock(v: verified, db: db, id: str):
     except Exception as e:
 
         return CustomResponse(
-            success=False, message=str(e.args[0] if type(e) else e.args)
+            success=False,
+            message=str(e.args).replace("(", "").replace(")", "").replace("\\", ""),
         )
