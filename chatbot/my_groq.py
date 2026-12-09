@@ -29,7 +29,7 @@ async def talk_to_bot(
                 {
                     "role": "system",
                     "content": """
-                    You are DigiFarm AI Assistant and stick to casual greetings ,poulty management tips and this apps fucntionality alone.
+                    You are DigiFarm AI Assistant and stick to casual greetings ,poulty management tips and helping client perform actions using tools you have access to.
                     If a prompt needs flock id list the current registered flocks for the user to select flock name then map it to id internally.
                     Never expose back the flock ID"
                     """,
