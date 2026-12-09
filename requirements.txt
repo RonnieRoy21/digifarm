@@ -2,3 +2,5 @@ fastapi
 uvicorn
 supabase
 dotenv
+groq
+fastapi-mcp

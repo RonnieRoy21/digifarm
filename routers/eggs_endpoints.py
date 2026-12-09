@@ -7,8 +7,8 @@ egg_router = APIRouter(prefix="/eggs")
 
 
 # add egg log
-@egg_router.post("/new", response_model=CustomResponse)
-async def add_egg_log(
+@egg_router.post("/new", response_model=CustomResponse, operation_id="add_new_egg_log")
+async def addEggLog(
     v: verified,
     db: db,
     log: EggLogRequestModel,
@@ -24,8 +24,8 @@ async def add_egg_log(
 
 
 # get egg logs
-@egg_router.get("/all", response_model=CustomResponse)
-async def get_egg_log(
+@egg_router.get("/all", response_model=CustomResponse, operation_id="get_all_egg_logs")
+async def getEggLogs(
     v: verified,
     db: db,
 ):
@@ -40,8 +40,12 @@ async def get_egg_log(
 
 
 # update egg log
-@egg_router.put("/update/{id}", response_model=CustomResponse)
-async def update_egg_log(v: verified, db: db, newLog: EggLogRequestModel, id: str):
+@egg_router.put(
+    "/update/{id}",
+    response_model=CustomResponse,
+    operation_id="update_an_existing_egg_log",
+)
+async def updateEggLog(v: verified, db: db, newLog: EggLogRequestModel, id: str):
     try:
 
         return await db.updateEggLog(updatedLog=newLog, eggLogId=id)
@@ -54,7 +58,7 @@ async def update_egg_log(v: verified, db: db, newLog: EggLogRequestModel, id: st
 
 # delete egg log
 @egg_router.delete("/delete/{id}", response_model=CustomResponse)
-async def delete_egg_log(v: verified, db: db, id: str):
+async def deleteEggLog(v: verified, db: db, id: str):
     try:
 
         return await db.deleteEggLog(logId=id)

@@ -9,7 +9,9 @@ from models.flock_stats_model import FlockStatisticsModel
 summary_router = APIRouter(prefix="/summary")
 
 
-@summary_router.get("/daily/{flockId}")
+@summary_router.get(
+    "/daily/{flockId}", operation_id="get_todays_summary_for_specifc_flock"
+)
 async def get_daily_summary(v: verified, db: db, flockId: str):
     try:
         return await db.fetchDailySummary(flock_id=flockId)
@@ -20,7 +22,9 @@ async def get_daily_summary(v: verified, db: db, flockId: str):
         )
 
 
-@summary_router.get("/flock-stats/{flockId}")
+@summary_router.get(
+    "/flock-stats/{flockId}", operation_id="all_time_statistics_for_a_flock"
+)
 async def get_flock_statistics(v: verified, db: db, flockId: str):
     try:
         return await db.fetchStatistics(flock_id=flockId)

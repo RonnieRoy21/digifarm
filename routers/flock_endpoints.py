@@ -7,8 +7,12 @@ flock_router = APIRouter(prefix="/flocks")
 
 
 # get all flocks
-@flock_router.get("/all", response_model=CustomResponse)
-async def get_all_flocks(v: verified, db: db):
+@flock_router.get(
+    "/all",
+    response_model=CustomResponse,
+    operation_id="list_all_registered_flocks",
+)
+async def getAllFlocks(v: verified, db: db):
     try:
         response = await db.fetchAllFlocks(user=v.id)
         return response
@@ -20,8 +24,12 @@ async def get_all_flocks(v: verified, db: db):
 
 
 # get one flock
-@flock_router.get("/one/{id}", response_model=CustomResponse)
-async def get_one_flock(v: verified, db: db, id: str):
+@flock_router.get(
+    "/one/{id}",
+    response_model=CustomResponse,
+    operation_id="get_a_specific_flock_by_id",
+)
+async def getOneFlock(v: verified, db: db, id: str):
     try:
         response = await db.fetchSingleFlock(user=v.id, id=id)
         return response
@@ -34,10 +42,9 @@ async def get_one_flock(v: verified, db: db, id: str):
 
 # register flock
 @flock_router.post(
-    "/register",
-    response_model=CustomResponse,
+    "/register", response_model=CustomResponse, operation_id="register_a_new_flock"
 )
-async def register_new_flock(v: verified, db: db, new_flock: FlockRequestModel):
+async def registerNewFlock(v: verified, db: db, new_flock: FlockRequestModel):
     try:
         new_flock.user_id = v.id
         response = await db.registerFlock(user=v.id, flock=new_flock)
@@ -51,7 +58,7 @@ async def register_new_flock(v: verified, db: db, new_flock: FlockRequestModel):
 
 # update flock
 @flock_router.put("/update/{id}")
-async def update_flock(v: verified, db: db, updated_flock: FlockRequestModel, id: str):
+async def updateFlock(v: verified, db: db, updated_flock: FlockRequestModel, id: str):
     try:
 
         response = await db.updateFlock(
@@ -67,7 +74,7 @@ async def update_flock(v: verified, db: db, updated_flock: FlockRequestModel, id
 
 # delete flock
 @flock_router.delete("/delete/{id}")
-async def delete_existing_flock(v: verified, db: db, id: str):
+async def deleteExistingFlock(v: verified, db: db, id: str):
     try:
         response = await db.deleteFlockById(user=v.id, id=id)
         return response

@@ -54,7 +54,7 @@ class SupabaseDatabase:
                     success=False, message="Account NOT created.Try again"
                 )
             return CustomResponse(
-                message="Account Created Successfult",
+                message="Account Created Successfully",
             )
         except SupabaseException as se:
             return CustomResponse(success=False, message=se.message)
