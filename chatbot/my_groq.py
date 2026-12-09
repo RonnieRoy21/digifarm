@@ -7,7 +7,7 @@ from models.custom_response import CustomResponse
 from models.chat_model import ChatModel
 
 load_dotenv()
-groqKey = os.getenv("groq_api_key")
+groqKey = os.getenv("groqApiKey")
 
 client = AsyncGroq(api_key=groqKey)
 
