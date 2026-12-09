@@ -8,6 +8,7 @@ from models.chat_model import ChatModel
 
 load_dotenv()
 groqKey = os.getenv("groqApiKey")
+endpoint = os.getenv("mcpEndpoint")
 
 client = AsyncGroq(api_key=groqKey)
 
@@ -39,7 +40,7 @@ async def talk_to_bot(
                 {
                     "type": "mcp",
                     "server_label": "DigiFarmAPI",
-                    "server_url": "https://outnumber-monotype-silo.ngrok-free.dev/api/v1/mcp",
+                    "server_url": f"{endpoint}/api/v1/mcp",
                     "headers": {"Authorization": f"Bearer {creds.credentials}"},
                     "require_approval": "never",
                 }
