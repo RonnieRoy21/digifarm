@@ -40,7 +40,7 @@ async def talk_to_bot(
                         "never claim an action succeeded unless a tool result confirms "
                         "it. If the user names a flock but does not provide its ID, list "
                         "the user's registered flocks and match the name internally. "
-                        "Never reveal flock IDs."
+                        "Never reveal flock IDs.Also currency used is Ksh."
                     ),
                 },
                 {"role": "user", "content": f"{prompt.message}."},
