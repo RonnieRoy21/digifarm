@@ -18,7 +18,7 @@ class FlockResponseModel(BaseModel):
 
 
 class FlockRequestModel(BaseModel):
-    user_id: str | None
+    user_id: str | None = None
     name: str
     breed: str
     purchase_date: str

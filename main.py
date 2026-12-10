@@ -51,10 +51,10 @@ app = FastAPI(title="DigiFarmAPI")
 app.include_router(main_router)
 
 mcp = FastApiMCP(
-    app,
-    "DigiFarm MCP",
+    fastapi=app,
+    name="DigiFarm MCP",
     include_operations=[
-        "list_all_registered_flocks_data",
+        "list_all_registered_flocks",
         "get_todays_summary_for_specifc_flock",
         "all_time_statistics_for_a_flock",
         "get_a_specific_flock_by_id",

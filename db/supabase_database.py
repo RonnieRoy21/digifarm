@@ -85,7 +85,7 @@ class SupabaseDatabase:
         try:
             response = (
                 await self.supabase.from_("flocks")
-                .insert(flock.model_dump())
+                .insert(flock.model_dump(exclude_none=True))
                 .eq("user_id", user)
                 .select("*")
                 .single()
