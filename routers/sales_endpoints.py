@@ -7,9 +7,14 @@ sales_router = APIRouter(prefix="/sales")
 
 
 # add sales
-@sales_router.post("/new")
-async def add_new_sale(v: verified, db: db, sale: SaleRequestModel):
+@sales_router.post("/new", operation_id="add_a_new_sale_log")
+async def add_new_sale(
+    v: verified,
+    db: db,
+    sale: SaleRequestModel,
+):
     try:
+        """Insert a new sales log"""
         return await db.recordSale(sale=sale)
     except Exception as e:
         return CustomResponse(
@@ -19,11 +24,12 @@ async def add_new_sale(v: verified, db: db, sale: SaleRequestModel):
 
 
 # get sales
-@sales_router.get("/all")
+@sales_router.get("/all", operation_id="get_all_sales_logs")
 async def get_all_sale(
     v: verified,
     db: db,
 ):
+    """Fetch all the saved sales logs"""
     try:
         return await db.getAllSales()
     except Exception as e:
@@ -34,8 +40,9 @@ async def get_all_sale(
 
 
 # update sale
-@sales_router.put("/update")
+@sales_router.put("/update", operation_id="update_a_sale_log")
 async def update_sale(v: verified, db: db, sale: SaleRequestModel):
+    """Update details of an existing sale log"""
     try:
         return await db.updateSale(updatedSale=sale)
     except Exception as e:

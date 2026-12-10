@@ -7,12 +7,15 @@ expenses_router = APIRouter(prefix="/expenses")
 
 
 # add expense
-@expenses_router.post("/new", response_model=CustomResponse)
+@expenses_router.post(
+    "/new", response_model=CustomResponse, operation_id="add_a_new_expense"
+)
 async def insert_new_expense(
     v: verified,
     db: db,
     expense: FlockExpenseRequestModel,
 ):
+    """Record a new expense log"""
     try:
         return await db.recordFlockExpense(user=v.id, expense=expense)
     except Exception as e:
@@ -24,11 +27,14 @@ async def insert_new_expense(
 
 
 # get expenses
-@expenses_router.get("/all", response_model=CustomResponse)
+@expenses_router.get(
+    "/all", response_model=CustomResponse, operation_id="retrieve_all_saved_expenses"
+)
 async def get_all_expense(
     v: verified,
     db: db,
 ):
+    """List all recorded expenses"""
     try:
         return await db.fetchAllExpenses()
     except Exception as e:
@@ -39,10 +45,13 @@ async def get_all_expense(
 
 
 # update expense
-@expenses_router.put("/update/{id}", response_model=CustomResponse)
+@expenses_router.put(
+    "/update/{id}", response_model=CustomResponse, operation_id="update_an_expense"
+)
 async def update_expense(
     v: verified, db: db, new_expense: FlockExpenseRequestModel, id: str
 ):
+    """Update an existing expense"""
     try:
         return await db.updateExpense(expId=id, updatedExp=new_expense)
     except Exception as e:

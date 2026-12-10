@@ -62,6 +62,12 @@ mcp = FastApiMCP(
         "get_all_egg_logs",
         "add_new_egg_log",
         "update_an_existing_egg_log",
+        "update_an_expense",
+        "retrieve_all_saved_expenses",
+        "add_new_expense",
+        "add_a_new_sale_log",
+        "get_all_sales_logs",
+        "update_a_sale_log",
     ],
     headers=["authorization"],
 )

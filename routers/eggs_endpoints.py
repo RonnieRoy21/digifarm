@@ -74,7 +74,6 @@ async def updateEggLog(v: verified, db: db, newLog: EggLogRequestModel, id: str)
 @egg_router.delete("/delete/{id}", response_model=CustomResponse)
 async def deleteEggLog(v: verified, db: db, id: str):
     try:
-
         return await db.deleteEggLog(logId=id)
     except Exception as e:
         return CustomResponse(
