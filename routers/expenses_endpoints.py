@@ -8,7 +8,7 @@ expenses_router = APIRouter(prefix="/expenses")
 
 # add expense
 @expenses_router.post(
-    "/new", response_model=CustomResponse, operation_id="add_a_new_expense"
+    "/new", response_model=CustomResponse, operation_id="create_a_new_expense"
 )
 async def insert_new_expense(
     v: verified,
