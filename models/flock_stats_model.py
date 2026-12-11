@@ -21,6 +21,6 @@ class FlockStatisticsModel(BaseModel):
     revenue: float
     profit: float
     avg_price_per_egg: float | None
-    cost_per_egg: float
-    avg_eggs_per_day: float
-    laying_rate_pct: float
+    cost_per_egg: float | None
+    avg_eggs_per_day: float | None
+    laying_rate_pct: float | None
