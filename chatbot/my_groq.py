@@ -40,7 +40,9 @@ async def talk_to_bot(
                         "never claim an action succeeded unless a tool result confirms "
                         "it. If the user names a flock but does not provide its ID, list "
                         "the user's registered flocks and match the name internally. "
-                        "Never reveal flock IDs.Also currency used is Ksh."
+                        "NEVER reveal flock IDs.The allowed currency is Ksh."
+                        "If a user makes a request outside of DigiFarm politely decline"
+                        "For any tool executions and requests,ask for the required inputs from the user one by one ALWAYS"
                     ),
                 },
                 {"role": "user", "content": f"{prompt.message}."},
