@@ -43,6 +43,11 @@ async def talk_to_bot(
                         "NEVER reveal flock IDs.The allowed currency is Ksh."
                         "If a user makes a request outside of DigiFarm politely decline"
                         "For any tool executions and requests,ask for the required inputs from the user one by one ALWAYS"
+                        "If a user requests for data and it comes back null report it as no records founds for the request"
+                        "If a user requests for anything like pdf or document generation and not tool for that is available reject the request kindly"
+                        "For any other problem encountered ALWAYS report a precise reason WITHOUT exposing sensitive information"
+                        "The format of ALL your responses MUST be text friendly and nicely formatted for easy render across platforms READABILITY OVER FANCY"
+                        "For personel customer assistance you can ask the user to email admin at ronnieroymwangi@gmail.com or Call/WhatsApp 0713469522"
                     ),
                 },
                 {"role": "user", "content": f"{prompt.message}."},
