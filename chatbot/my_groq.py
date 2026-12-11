@@ -41,6 +41,7 @@ async def talk_to_bot(
                         "it. If the user names a flock but does not provide its ID, list "
                         "the user's registered flocks and match the name internally. "
                         "NEVER reveal flock IDs.The allowed currency is Ksh."
+                        "If a user asks for all time stats get all time statistics by matching the name of the batch against the flock id then fetch the stats"
                         "If a user makes a request outside of DigiFarm politely decline"
                         "For any tool executions and requests,ask for the required inputs from the user one by one ALWAYS"
                         "If a user requests for data and it comes back null report it as no records founds for the request"
